@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>低买 / 分层卖出 红蓝对抗周报 · 2026-12-12</title>
+<style>
+:root{
+  --bg:#0b0d12; --panel:#141821; --panel2:#10141c; --line:#232936;
+  --txt:#e8ebf2; --dim:#98a2b3; --dim2:#6b7688;
+  --red:#f6465d; --green:#2ebd85; --amber:#f5b544; --blue:#4f8cff; --purple:#a78bfa;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  line-height:1.7;font-size:15px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:32px 20px 80px}
+h1{font-size:24px;margin:0 0 6px;letter-spacing:.5px}
+h2{font-size:19px;margin:44px 0 14px;padding-left:11px;border-left:4px solid var(--amber);letter-spacing:.3px}
+h3{font-size:16px;margin:26px 0 10px;color:#cfd6e4}
+h4{font-size:14.5px;margin:18px 0 8px;color:var(--dim)}
+p{margin:10px 0}
+small{color:var(--dim);font-size:12.5px}
+.meta{color:var(--dim);font-size:13px;margin-bottom:26px}
+code{background:#1b2130;border:1px solid var(--line);padding:1px 6px;border-radius:4px;font-size:12.5px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#c9d4e8}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+.grid{display:grid;gap:12px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:760px){.g3,.g2{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0;display:block;overflow-x:auto}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{color:var(--dim);font-weight:600;background:var(--panel2);position:sticky;top:0}
+td:first-child,th:first-child{text-align:left}
+tr:hover td{background:#171d29}
+.pos{color:var(--red)}
+.neg{color:var(--green)}
+.mut{color:var(--dim)}
+.tag{display:inline-block;padding:1px 8px;border-radius:20px;font-size:11.5px;border:1px solid}
+.t-stay{color:#2ebd85;border-color:#2ebd8555;background:#2ebd8514}
+.t-watch{color:#f5b544;border-color:#f5b54455;background:#f5b54414}
+.t-esc{color:#f6465d;border-color:#f6465d55;background:#f6465d14}
+.t-no{color:#2ebd85;border-color:#2ebd8533;background:#2ebd850d}
+.t-yes{color:#f6465d;border-color:#f6465d33;background:#f6465d0d}
+.t-n{color:#98a2b3;border-color:#98a2b333;background:#98a2b30d}
+.dash{display:grid;grid-template-columns:1.05fr .9fr 1.7fr;gap:12px;margin:8px 0 6px}
+@media(max-width:760px){.dash{grid-template-columns:1fr}}
+.dbox{border-radius:10px;padding:16px 18px;border:1px solid var(--line);background:var(--panel)}
+.dbox .k{font-size:11.5px;color:var(--dim);letter-spacing:1.2px;text-transform:uppercase}
+.dbox .v{font-size:26px;font-weight:700;margin:4px 0 2px;letter-spacing:.5px}
+.dbox.stage{border-color:#f5b54444;background:linear-gradient(180deg,#f5b54412,#141821)}
+.dbox.stage .v{color:var(--amber)}
+.dbox.watch{border-color:#f5b54466;background:linear-gradient(180deg,#f5b5441c,#141821)}
+.dbox.watch .v{color:var(--amber)}
+.dbox.gap{border-color:#4f8cff33;background:linear-gradient(180deg,#4f8cff0f,#141821)}
+.dbox.gap .v{font-size:14.5px;font-weight:600;line-height:1.6;letter-spacing:0}
+ul,ol{margin:8px 0 8px 22px;padding:0}
+li{margin:5px 0}
+blockquote{margin:14px 0;padding:10px 16px;border-left:3px solid var(--purple);
+  background:#a78bfa0d;color:#d6d9e3;border-radius:0 6px 6px 0;font-size:14px}
+.hr{height:1px;background:var(--line);margin:30px 0}
+.kpi{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.kpi div{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 14px;font-size:13px}
+.kpi b{font-size:16px;display:block;margin-top:2px}
+.note{font-size:12.5px;color:var(--dim);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.warn{border-color:#f6465d44;background:#f6465d0a}
+.ok{border-color:#2ebd8544;background:#2ebd850a}
+.pill{font-size:11px;padding:0 6px;border-radius:4px;background:#4f8cff14;color:#7ba7ff;border:1px solid #4f8cff33}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>低买 / 分层卖出 · 红蓝对抗周报</h1>
+<div class="meta">2026-12-12（第 8 期 / 双主线第 4 期）· 只读复盘 · 主线 A 统计窗口长度 · 主线 B ML 必要性</div>
+
+<div class="dash">
+  <div class="dbox stage">
+    <div class="k">当前阶段</div>
+    <div class="v">S1 · 规则参数化期</div>
+    <div style="font-size:13px;color:var(--dim)">54 标的 / 10 推送模块 / 冲突 0 —— 模块按市场分区互不冲突，模块数多不构成 S2</div>
+  </div>
+  <div class="dbox watch">
+    <div class="k">三态结论</div>
+    <div class="v">WATCH 第 3 期</div>
+    <div style="font-size:13px;color:var(--dim)">E4 第一条件第 <b style="color:#e8ebf2">6</b> 期成立 · 第二条件<b style="color:#e8ebf2">第 2 次不成立</b>（L1 固定阈值增量 −0.40pp，CI 含 0，且集中在 MU）· 预算 <b style="color:#e8ebf2">L0</b></div>
+  </div>
+  <div class="dbox gap">
+    <div class="k">距下一阶段最关键的差距</div>
+    <div class="v">① 交易类独立信号 <b style="color:#f5b544">110/年</b>，E1 要 300 —— 差 <b style="color:#f5b544">190</b>；② E6 特征可回溯需 500 交易日，自有行情库 <b style="color:#f5b544">161</b> 天 —— 差 <b style="color:#f5b544">339</b>。</div>
+  </div>
+</div>
+
+<blockquote>
+<b>本期一句话：</b>主线 A 做完了上期遗留的<b>判决</b>——W500「边缘为正」观察项本期方向翻负（−0.74pp，CI[−4.45,+2.07]），判噪声、<b>议题关闭</b>；7 个候选窗口的锁箱 Δ <b>全部为负、无一显著优于 W250</b>（非配对集群 bootstrap 全含 0）；而同一份数据里，把行权价距离从 2×ATR 放宽到 4×ATR，锁箱每笔 −9.82%→−7.25%（<b>+2.57pp</b>）、训练期同向 +2.26pp、打穿笔让出的上行同步变少——<b>窗口不是收益杠杆，行权价距离才是</b>，这是本期最干净的结构性发现。主线 B 首次出现稳定的锁箱 AUC（训练 0.678 / 锁箱 0.632），但固定阈值 0.5 的增量是 −0.40pp、CI[−3.99,+2.46] 含 0，且被跳过的亏损笔 <b>79.5% 来自 MU 单一标的</b>——E4 第二条件第 2 次不成立，三态维持 WATCH。另有两个必须记录的数据事件：<b>分层卖出台账被整体清空重建</b>（15 行 → 1 行），<b>P0 锚点表首次落库</b>（0 → 3 行，1 行 active）。
+</blockquote>
+
+<h2>01 本期问题与数据范围</h2>
+
+<h4>本期要回答的四件事</h4>
+<ol>
+<li><b>主线 A</b>：上期 W500 记的「边缘为正（+1.13pp，CI[+0.01,+2.90]）」观察项到期——本期是否复现？若不复现，窗口议题是否就此关闭？</li>
+<li><b>主线 A</b>：7 个窗口的锁箱全部为负，是「窗口选错了」还是「卖备兑在这种行情下本来就是负贡献」？用 <b>行权价距离</b>做同一数据下的对照实验，看哪个参数才真的撬动收益。</li>
+<li><b>主线 B</b>：E4 第一条件已连续 6 期，第二条件上期因「CI 跨 0 + MU 集中」被否。本期 L1 换成<b>固定阈值、集群 CI、年化口径、集中度</b>四道检验重跑，能不能过？</li>
+<li><b>数据治理</b>：分层卖出台账从 15 行变 1 行、锚点表从 0 行变 3 行——这对「主线 A 的台账口径」和「阶段判定的连续性」有什么影响？</li>
+</ol>
+
+<h4>数据范围（严格只读）</h4>
+<table>
+<tr><th>项</th><th>本期</th><th>说明</th></tr>
+<tr><td>台账取数</td><td>2026-09-01 ~ 2026-12-12</td><td><code>redblue_weekly_fetch.py --days 7</code>：低买 <b>32 行</b>（周增 1）/ 分层卖出 <b>1 行</b>（<b>表被清空重建</b>，见 §10.4）</td></tr>
+<tr><td>日线行情</td><td>2015-01-02 ~ 2026-12-11</td><td>Futu OpenD，<b>15 标的 / 31,688 根</b>；QFQ，仅 01088 用 HFQ（QFQ 出 1449 根非正价，沿用上期结论）</td></tr>
+<tr><td>覆盖长度</td><td>11.9 年（美股/老港股）</td><td>03750（宁德时代 H）仅 <b>390 根</b>（2025-05-20 上市）、09992 1,476 根、09988 1,734 根、01810 2,077 根、PDD 2,107 根</td></tr>
+<tr><td>复权 / 币种 / 时区</td><td>QFQ · 本币 · HKT/ET</td><td>未复权与复权不混拼；01088 为 HFQ，<b>金额跨标的不可比</b>（只用比值）</td></tr>
+<tr><td>评估期 H</td><td>60 交易日</td><td>与上期一致，未重选；未同时优化 W 与 H</td></tr>
+<tr><td>锁箱</td><td>最近 20% 时间段</td><td>美股 2024-07-23 起；00700/01088 2024-07-25；PDD 2025-04-09；01810 2025-04-08；09988 2025-07-21；09992 2025-09-30；03750 2026-08-24（锁箱内 0 笔）</td></tr>
+<tr><td>成本模型</td><td>跨 W / 跨 K 一致</td><td>美股 $0.0065/股当量 + 3% 权利金滑点；港股 0.03%（最低 3）+ 平台 15 + 印花税 0.1%</td></tr>
+<tr><td>阶段记分卡</td><td>脚本产出</td><td><code>rb_stage_scorecard.py --baseline stage-2026-12-05.json --streak 6</code>（内置只读断言）</td></tr>
+<tr><td>窗口研究</td><td>自建只读脚本</td><td><code>/tmp/rb_study_1212.py</code> / <code>rb_study2</code> / <code>rb_study3</code> / <code>rb_study4</code>（overlay 口径 + 非配对集群 bootstrap + K 敏感性 + L1）</td></tr>
+</table>
+
+<div class="card warn">
+<h4 style="margin-top:0">⚠️ 本期两个数据事件（影响口径，必须先读）</h4>
+<ol>
+<li><b>分层卖出台账被整体清空重建。</b><code>tiered_sell_trade</code> 从 15 行降到 <b>1 行</b>（<code>id=16</code>，PDD SELL_CALL，97.0 权利金 / 行权价 97 / 2027-01-08 到期，<code>source=admin_manual</code>，note 明写「清理旧模拟台账 77.80/82.50 后重建本轮一阶」）。11-24 注入的 10 行 <code>BF-20261124</code> 一并消失。<b>后果：分层卖出的历史台账复盘基础归零，任何「S1 台账户数、成交价、权利金」的跨期比较本期起不再连续。</b></li>
+<li><b>P0 锚点表首次落库。</b><code>tiered_sell_tier1_anchor</code> 从 0 行变 <b>3 行</b>：2 行 <code>released</code>（77.80/82.50 模拟，12-12 01:24 前的清理过程）、1 行 <code>active</code>（PDD 触发价 97 / 行权价 97 / 2027-01-08，<code>executed_price=97</code>）。<b>这是「锚 = 一年均价」问题（P0）开工的第一个证据</b>，但 active 只有 1 只票，尚不足以判断锚点策略是否改善。</li>
+</ol>
+</div>
+
+<h2>02 阶段判定</h2>
+
+<h4>8 维阶段记分卡（脚本产出，未手工重算）</h4>
+<table>
+<tr><th>维度</th><th>本期</th><th>上期</th><th>变化 / 口径</th></tr>
+<tr><td>1. 活跃标的数</td><td><b>54</b></td><td>55</td><td>近 30 日推送 distinct symbol；<b>台账口径 15 只</b>（低买 15 + 分层卖出 1）</td></tr>
+<tr><td>2. 独立策略模块数</td><td><b>10</b></td><td>10</td><td>推送 source 口径；代码侧策略型 scheduler <b>12 个</b>（共 18，扣 6 个预加载/同步/监控/回填）</td></tr>
+<tr><td>3. 可调参数维度</td><td><b>36</b></td><td>36</td><td>低买每标的 6 + 网格 6 + 分层卖出 7 + <code>StrategyParams</code> 17</td></tr>
+<tr><td>4. 例外表条目</td><td><b>6</b></td><td>6</td><td><code>HKOptionAbbrOverrides</code> 5 + <code>aliasCrossRefAllowed</code> 1</td></tr>
+<tr><td>5. 独立信号数/年</td><td><b>110</b></td><td>115</td><td><b>交易类口径</b>（166 日区间 50 个非重叠 H 期样本）｜全推送 339｜告警类 275（<b>不可用于 E1</b>）</td></tr>
+<tr><td>6. 同标的同日相反动作/月</td><td><b>0.0</b></td><td>0.0</td><td>推送 0 天双向对撞；台账低买 0、分层卖出 0</td></tr>
+<tr><td>7. 参数类修补提交/月</td><td><b>16.7</b></td><td>16.3</td><td>近 3 月共 574 次提交（191.3/月）；核心参数 16.7、推送呈现 21.3 <b>分开计</b></td></tr>
+<tr><td>8. 锁箱增量连续 0/负 期数</td><td><b>6</b></td><td>5</td><td>人工/基线传入（脚本不自行累加）；≥3 且 L1 为正才触发 E4</td></tr>
+</table>
+<small>活跃标的 54 vs 台账 15 的差距来自「新股推送、指数奇迹日、价格告警」等非策略推送；谈「规模」时统一用 <b>15 只台账标的</b>，不用 54，否则会把监控告警的标的算成策略标的。</small>
+
+<h4>E1~E6 命中表</h4>
+<table>
+<tr><th>编号</th><th>条件</th><th>当前值</th><th>差距</th><th>结论</th></tr>
+<tr><td>E1</td><td>独立信号 ≥300/年 且 活跃标的 ≥20</td><td>交易类 110/年；标的 54</td><td>信号差 <b>190</b></td><td><span class="tag t-no">未命中</span></td></tr>
+<tr><td>E2</td><td>参数维度 ≥60 且 例外表 ≥15</td><td>36 / 6</td><td>差 24 / 9</td><td><span class="tag t-no">未命中</span></td></tr>
+<tr><td>E3</td><td>同标同日相反动作 ≥5 次/月</td><td>0.00 次/月</td><td>差 5.00</td><td><span class="tag t-no">未命中</span></td></tr>
+<tr><td>E4</td><td>主线 A 连续 3 期锁箱为 0/负 <b>且</b> L1 为正</td><td>第一条件 <b>6 期</b>；第二条件 <b>不成立</b></td><td>L1 增量 −0.40pp、CI 含 0</td><td><span class="tag t-n">仅第一条件成立</span></td></tr>
+<tr><td>E5</td><td>出现跨策略资金分配需求</td><td>无（单池）</td><td>—</td><td><span class="tag t-no">未命中</span></td></tr>
+<tr><td>E6</td><td>特征可回溯 ≥500 交易日、无前视、管道可复现</td><td>自有行情库 <b>161 交易日</b>；无 FeatureStore</td><td>差 <b>339</b></td><td><span class="tag t-no">未命中</span></td></tr>
+</table>
+
+<div class="card warn">
+<h4 style="margin-top:0">⚠️ 脚本输出 ESCALATE，本期不采纳——口径必须写清</h4>
+<p><code>rb_stage_scorecard.py</code> 在 <code>--streak≥3</code> 时直接打印 <b>ESCALATE</b>，因为它对 E4 只看第一条件（字段自述「L1 未验检」）。按任务书 0.4，E4 是<b>两个条件同时成立</b>。本期自己跑完 L1（§08.3）得到：固定阈值 0.5 的增量 <b>−0.40pp</b>、集群 bootstrap <b>CI[−3.99,+2.46] 含 0</b>、被跳过亏损笔 <b>79.5% 来自 MU</b> → 第二条件<b>不成立</b>，反向条件 0.5 第 2、3 条命中。<b>故三态为 WATCH，不 ESCALATE</b>。这条口径连续两期踩到，已写入 memory。</p>
+</div>
+
+<h4>三态理由（本期只允许一个）</h4>
+<p><b>WATCH（阶段候选，第 3 期）</b>：</p>
+<ul>
+<li><b>命中</b>：E4 第一条件第 6 期成立——主线 A 的锁箱增量连续 6 期为 0 或负（本期 7 个窗口全部为负，无一显著优于 250）。这说明「按标的硬编码固定窗口」这条路<b>确实走到了天花板</b>。</li>
+<li><b>缺什么</b>：E4 第二条件要求「L1 线性模型锁箱增量为正且 CI 不含 0」。本期 L1 的锁箱 AUC 0.632（首次训练/锁箱同向且都不低于随机线 0.13），但<b>判别力不足以转化成收益</b>：固定阈值 0.5 的增量 −0.40pp、CI 含 0；阈值 0.45 能到 +5.99pp，但那是<b>看过结果后挑的阈值</b>，按红线不可采信。</li>
+<li><b>另一条腿也没到</b>：E6 差 339 天，E1 差 190 信号。这两条任一不满足，ML 的任何结论都只能是「数据不足」。</li>
+<li><b>为什么不降级为 STAY</b>：STAY 的语义是「证据不支持迁移」，但 E4 第一条件连续 6 期成立本身<b>就是</b>一条支持迁移的弱证据（规则窗口这条腿已确认无效）。维持 WATCH 是为了让「第二条件」保持被每期检验的压力，而不是宣布无事发生。</li>
+</ul>
+
+<h2>03 真实窗口盘点（先打对靶）</h2>
+
+<p>连续第 4 期强调同一件事：<b>系统里真正用「近一年」的参数只有 4 个</b>，其余常被误当成「一年窗口」——ATR14、近 50 日高点、近 30 日命中、255 根一年最低（这个是 255 根，≈一年但用途是「一年最低价」而非 μ/σ）。</p>
+
+<table>
+<tr><th>参数</th><th>当前窗口</th><th>用途</th><th>代码位置</th><th>本期状态</th></tr>
+<tr><td><code>μ</code> / <code>σ</code>（分层卖出 S1 门槛）</td><td><b>365 日历日</b>（<code>window_days</code>）</td><td>S1 卖 Call 触发门槛 = μ+2σ</td><td><code>service/tiered_sell_normal_stats.go:42</code>、<code>:185</code></td><td>最新快照 asof <b>2026-11-24</b>（18 天未刷新）</td></tr>
+<tr><td>一年最高价（<code>band_low</code>）</td><td>一年</td><td>区间下沿 = 一年最高 −2σ（<b>只披露不拦截</b>，自 #548）</td><td><code>service/tiered_sell_*</code></td><td>披露口径，不影响触发</td></tr>
+<tr><td>一年最低价（低买）</td><td><b>255 根</b>（min 200 根）</td><td>L1 跌破一年最低 → 是否改买现货</td><td><code>service/liq_arb_year_low.go:34,37</code></td><td>不变</td></tr>
+<tr><td>S1 锚点（<code>tier1_anchor</code>）</td><td>本轮触发价（人工确认）</td><td>锁定本轮一阶触发价</td><td><code>tiered_sell_tier1_anchor</code></td><td><b>0 → 3 行</b>（P0 开工）</td></tr>
+<tr><td>ATR14（层距 / 行权价距离）</td><td><b>14 根</b></td><td>L1–L4 层距、S1 行权价距离</td><td><code>pkg/arbitrage/vol_mean.go:14</code></td><td>保 14（历史基线 2）</td></tr>
+<tr><td>近 50 日高点</td><td>50 根</td><td>撬板命中参考</td><td><code>service/prize_board_*</code></td><td>非一年</td></tr>
+<tr><td>近 30 日命中等</td><td>30 根</td><td>撬板月内达标判定</td><td><code>service/prize_board_*</code></td><td>非一年</td></tr>
+</table>
+
+<p>因此本期主线的实验对象只有<b>一个</b>：S1 的 μ/σ 窗口 W（也就是 <code>normal_stats.window_days</code> 的等价交易日表达）。把 ATR 或 50 日高点拉进窗口研究，是打错靶。</p>
+
+<div class="card">
+<h4 style="margin-top:0">本期新增的第三个对照组：行权价距离 K</h4>
+<p>如果「窗口」真的是收益杠杆，那么换窗口应当显著改变锁箱 Δ。为了验证这一点，本期在<b>同一份日线、同一 H、同一成本、同一锁箱</b>下，只改一个参数做对照：卖 Call 的行权价 = <code>S×(1+2%) + k×ATR14</code>，k ∈ {2, 3, 4}（生产现值 k=2，即「现价 + 2×ATR 再上浮 2%」）。窗口 W 固定 250。这是一个<u>单参数、可解释、无过拟合空间</u>的对照，用来给「窗口研究」定标尺。</p>
+</div>
+
+<h2>04 红军（主线 A）：为「保留 250」辩护</h2>
+
+<p>红军本期的立场不是「一年天然正确」——那是个伪命题。红军的立场是：<b>在无法证明替代方案更优时，保留现值是唯一有统计纪律的选择</b>。四条论据全部落在本期数据上。</p>
+
+<h3>4.1 七个窗口的锁箱全部为负，没有一个显著优于 250</h3>
+<table>
+<tr><th>W（交易日）</th><th>≈ 期限</th><th>锁箱笔数</th><th>池化 Δ 笔均</th><th>中位</th><th>Δ&lt;0 占比</th><th>年化合计</th><th>vs W250 非配对集群 CI</th></tr>
+<tr><td>20</td><td>1 个月</td><td>74</td><td class="neg">−6.51%</td><td class="pos">+0.91%</td><td>30%</td><td class="neg">−16.14pp</td><td>+3.03pp [−2.31, +11.42] <span class="tag t-n">含 0</span></td></tr>
+<tr><td>60</td><td>3 个月</td><td>49</td><td class="neg">−7.85%</td><td class="pos">+0.68%</td><td>45%</td><td class="neg">−12.89pp</td><td>+1.64pp [−2.72, +6.62] <span class="tag t-n">含 0</span></td></tr>
+<tr><td>120</td><td>6 个月</td><td>34</td><td class="neg">−7.32%</td><td class="pos">+0.26%</td><td>50%</td><td class="neg">−9.22pp</td><td>+2.30pp [−0.29, +6.33] <span class="tag t-n">含 0</span></td></tr>
+<tr><td><b>250</b></td><td><b>1 年（现值）</b></td><td>37</td><td class="neg">−9.82%</td><td class="pos">+0.83%</td><td>43%</td><td class="neg">−13.45pp</td><td>基线</td></tr>
+<tr><td>500</td><td>2 年</td><td>40</td><td class="neg">−10.50%</td><td class="pos">+0.77%</td><td>40%</td><td class="neg">−17.09pp</td><td>−0.74pp [−4.45, +2.07] <span class="tag t-n">含 0</span></td></tr>
+<tr><td>750</td><td>3 年</td><td>42</td><td class="neg">−10.94%</td><td class="pos">+0.70%</td><td>43%</td><td class="neg">−20.71pp</td><td>−1.28pp [−4.51, +2.11] <span class="tag t-n">含 0</span></td></tr>
+<tr><td>1250</td><td>5 年</td><td>43</td><td class="neg">−8.31%</td><td class="pos">+0.73%</td><td>40%</td><td class="neg">−16.25pp</td><td>+1.19pp [−2.23, +6.11] <span class="tag t-n">含 0</span></td></tr>
+</table>
+<small>Δ = overlay 口径 <code>[权利金 − max(S_T−K,0)]/S_0 − 成本</code>（相对只持股的边际增量，不含持股涨跌）。冠军 CI 的下界最高只到 −0.29（W120），仍跨 0。上期用「配对同日」方法给出的「W500 +1.13[+0.01,+2.90]」，本期用<b>非配对</b>法复算为 −0.74[−4.45,+2.07]，<b>方向翻负</b>。</small>
+
+<h3>4.2 上期那个「边缘为正」的观察项，本期按预设判据关闭</h3>
+<p>上期明确写了判据：「下期若再 ≥+1pp 且 CI 不含 0 → streak 归零并重开窗口议题」。本期结果：<b>W500 vs W250 差 −0.74pp、CI[−4.45,+2.07]、池化 −10.50%</b>。两个条件一个都没满足，且差值符号由上期的 <b>+1.13pp 翻为 −0.74pp</b>。按预设判据，<b>W500 观察项关闭，不再每期追踪</b>。</p>
+<div class="card ok">
+<p style="margin:0"><b>同时必须自我纠正一个方法论错误：</b>上期用的「配对同日 bootstrap」在本项目结构下<b>恒等于 0</b>。原因是结构性证据（见 4.4）——同一标的、同一天，不同窗口的 Δ <b>完全相等</b>，所以「同日配对差」永远是 0。上期报出的 ±1~3pp 实际来自<b>非同日样本的混合</b>，不是真配对。本期改用「按标的簇重抽、各自笔集独立」的非配对法，这才是「换窗口 = 换入场日集合」这个机制的正确统计表达。</p>
+</div>
+
+<h3>4.3 笔均最好的窗口，年化最差——不能只看笔均</h3>
+<p>W20 的笔均 −6.51% 是七窗里最好的，但它的<b>年化合计 −16.14pp/标的年 是最差的</b>（74 笔，交易最频繁）；W120 笔均 −7.32%（第二好）年化 −9.22pp（最好）。两者排序不一致，说明<b>笔均的改善主要来自「少做交易」，而少做交易不等于多赚钱</b>。任何以笔均为唯一标准的窗口结论都必须打回。生产口径看的是「同资金同时间下的净收益」，所以下表以年化合计为主指标。</p>
+
+<h3>4.4 结构证据第 4 次复现：259/259 同日 Δ 全等</h3>
+<table>
+<tr><th>标的</th><th>多窗同日天数</th><th>比较次数</th><th>Δ 全等</th></tr>
+<tr><td>00700</td><td>14</td><td>18</td><td>18</td></tr>
+<tr><td>01088</td><td>25</td><td>36</td><td>36</td></tr>
+<tr><td>ASML</td><td>22</td><td>25</td><td>25</td></tr>
+<tr><td>BRK.B</td><td>24</td><td>33</td><td>33</td></tr>
+<tr><td>MU</td><td>16</td><td>21</td><td>21</td></tr>
+<tr><td>NVDA</td><td>21</td><td>26</td><td>26</td></tr>
+<tr><td>EWY</td><td>18</td><td>22</td><td>22</td></tr>
+<tr><td>QQQ</td><td>20</td><td>23</td><td>23</td></tr>
+<tr><td>其余 7 只</td><td>42</td><td>54</td><td>54</td></tr>
+<tr><td><b>合计</b></td><td><b>185</b></td><td><b>259</b></td><td><b>259（100%）</b></td></tr>
+</table>
+<p>Δ 只依赖 <code>(S_t, ATR14_t, S_T, K)</code>，而 W 只决定「哪天进入候选集合」。所以：<b>任何「窗口优劣」本质上都是「入场日集合的优劣」，不是「单笔条件的优劣」</b>。这句话直接推出两件事：① 窗口研究的有效样本 = 入场日数量，而不是交易笔数（笔均的方差被窗口数放大了）；② 逐股选窗 = 在各标的的入场日集合上做多重比较，样本量除以候选窗口数后不足以支撑定窗（见 5.3）。</p>
+
+<h2>05 蓝军（主线 A）：攻击「一年适配所有股票」</h2>
+
+<p>蓝军本期必须承认一个新事实，否则就是打空靶：<b>「一年窗口导致停摆」这个指控，本期被自己的数据证伪了</b>——15 只标的<b>全部</b>现价低于 μ+2σ 门槛，但换成 W1250 也只有 0 只能卖（见 5.2 表）。停摆的病因是「锚 = μ」，不是窗长。所以蓝军本期换两个真正能打的点。</p>
+
+<h3>5.1 短窗确实更好看：W20 池化 −6.51% vs W250 −9.82%（+3.31pp），但 CI 跨 0</h3>
+<p>这是本期最强的「反一年」证据，也是最不该被采纳的证据：+3.03pp 的差值配 CI[−2.31, +11.42]。上界 +11.42 说明<b>如果换个标的池，W20 完全可能领先 11pp</b>——上期已经演示过一次「标的池 9→14 后窗口排名整体翻转」。一个排名能被标的池翻转的参数，不能用来做逐股定窗。</p>
+<p>更关键的是打穿率：W20 的 Δ&lt;0 占比 <b>30%</b>，W250 是 <b>43%</b>。W20 少打的 13pp 来自「入场日更早、更靠近上涨起点」——这是<b>样本选择</b>（早入场意味着锁箱窗口内起点更早、上涨空间更大），不是「更准的门槛」。用 W20 相当于把卖出时点系统性前移，代价是触发频率从 37 笔涨到 74 笔（年化 −16.14pp 最差）。</p>
+
+<h3>5.2 停摆：15/15 全部低于门槛，长窗只会更糟</h3>
+<table>
+<tr><th>标的</th><th>最新收盘</th><th>μ250</th><th>门槛 μ+2σ</th><th>距门槛</th><th>μ1250 门槛</th><th>距</th></tr>
+<tr><td>BRK.B</td><td>560.72</td><td>505.37</td><td>565.86</td><td class="neg">−0.9%</td><td>582.21</td><td class="neg">−3.7%</td></tr>
+<tr><td>TLT</td><td>81.78</td><td>82.45</td><td>86.86</td><td class="neg">−5.9%</td><td>104.88</td><td class="neg">−22.0%</td></tr>
+<tr><td>01088</td><td>71.54</td><td>74.10</td><td>79.14</td><td class="neg">−9.6%</td><td>80.39</td><td class="neg">−11.0%</td></tr>
+<tr><td>QQQ</td><td>640.57</td><td>670.96</td><td>776.92</td><td class="neg">−17.5%</td><td>743.61</td><td class="neg">−13.9%</td></tr>
+<tr><td>PDD</td><td>91.52</td><td>92.17</td><td>115.43</td><td class="neg">−20.7%</td><td>153.95</td><td class="neg">−40.6%</td></tr>
+<tr><td>OXY</td><td>50.11</td><td>54.13</td><td>67.01</td><td class="neg">−25.2%</td><td>69.51</td><td class="neg">−27.9%</td></tr>
+<tr><td>ASML</td><td>1313.11</td><td>1530.04</td><td>1959.22</td><td class="neg">−33.0%</td><td>1614.07</td><td class="neg">−18.6%</td></tr>
+<tr><td>EWY</td><td>142.39</td><td>154.92</td><td>215.69</td><td class="neg">−34.0%</td><td>161.30</td><td class="neg">−11.7%</td></tr>
+<tr><td>MU</td><td>756.75</td><td>705.56</td><td>1252.83</td><td class="neg">−39.6%</td><td>767.59</td><td class="neg">−1.4%</td></tr>
+<tr><td>01810</td><td>24.10</td><td>30.22</td><td>40.01</td><td class="neg">−39.8%</td><td>52.95</td><td class="neg">−54.5%</td></tr>
+<tr><td>09992</td><td>134.50</td><td>168.79</td><td>227.79</td><td class="neg">−41.0%</td><td>257.57</td><td class="neg">−47.8%</td></tr>
+<tr><td>00700</td><td>347.20</td><td>474.49</td><td>620.27</td><td class="neg">−44.0%</td><td>607.74</td><td class="neg">−42.9%</td></tr>
+<tr><td>NVDA</td><td>127.53</td><td>196.73</td><td>242.90</td><td class="neg">−47.5%</td><td>242.81</td><td class="neg">−47.5%</td></tr>
+<tr><td>09988</td><td>84.40</td><td>121.70</td><td>165.26</td><td class="neg">−48.9%</td><td>153.65</td><td class="neg">−45.1%</td></tr>
+<tr><td>03750</td><td>296.60</td><td>548.28</td><td>786.97</td><td class="neg">−62.3%</td><td>—</td><td>—</td></tr>
+</table>
+<p class="small">上期是「14 只中 13 只低于门槛，仅 BRK.B +3.6%」。本期 BRK.B 也跌到门槛下方 0.9% → <b>15/15 全停摆</b>。这是 S1 模块在生产中的真实状态：<b>一个自然触发的空集</b>。而台账里 12-12 那张 PDD 97C 是 <code>admin_manual</code> 手工补录 —— 也就是说，分层卖出当前<b>只能靠人手动放行</b>。</p>
+<div class="card warn">
+<p style="margin:0"><b>这仍然不是窗口问题，而是锚点问题（P0）。</b>「一年均价做锚」在标的跌破一年均价的行情里必然给出「必须涨回均值上方 2σ 才卖」的门槛，等于要标的先涨 30%~60% 才允许卖备兑——这在 risk-off 里数学上等于永久停摆。换短窗只能让门槛靠近现价一点点（W20 门槛 ≈ 现价+小σ），代价是卖出后立刻被打穿的概率上升（5.1 的 30% 打穿率正是这么来的）。<b>正确修法是换锚（P0），不是换窗。</b></p>
+</div>
+
+<h3>5.3 逐股最优窗：6 个取值、跨度 37.5×，且逐期漂移</h3>
+<table>
+<tr><th>期间</th><th>逐股训练最优 W 的分布</th><th>结论</th></tr>
+<tr><td>2026-11-14</td><td>9 只中 6 只选 W60</td><td>看似有共识</td></tr>
+<tr><td>2026-11-28</td><td>W20 ×4、W500 ×2、其余分散</td><td>共识破裂</td></tr>
+<tr><td>2026-12-05</td><td>14 只池：W20 整体最优，W250 落到第 6/7</td><td>整体翻转</td></tr>
+<tr><td><b>2026-12-12</b></td><td>W120×3、W60×3、W20×3、W750×2、W500×2、W250×1</td><td><b>6 个取值，min W20 ~ max W750（37.5×）</b></td></tr>
+</table>
+<p>逐股最优窗→锁箱的结果：<b>池化 −7.70%（n=48）vs 统一 250 −9.82%（n=37）</b>。看起来「逐股定窗」赢了 2.12pp，但这是<b>第 5 次</b>出现「训练期逐股最优在锁箱仍为负」的情形。且注意 n：逐股定窗的笔数（48）比统一 250（37）多 30%，因为不同标的选了不同短窗 → 入场更频繁，年化口径下更差。这是多重比较的典型表现：<b>训练期选了 15 个参数，锁箱里每个参数的样本平均只有 3.2 笔</b>，任何一笔 ±10% 都能翻转排名。</p>
+
+<h3>5.4 长窗纳入旧 regime 的具体代价</h3>
+<table>
+<tr><th>标的</th><th>W20</th><th>W250</th><th>W500</th><th>W1250</th><th>蓝军解读</th></tr>
+<tr><td>EWY</td><td class="neg">−11.78%</td><td class="neg">−12.91%</td><td class="neg">−20.21%</td><td class="neg">−13.02%</td><td>W500 最差：含 2022 韩元贬值 + 2020 疫情两段旧 regime，门槛被压低 → 卖得太早</td></tr>
+<tr><td>00700</td><td class="neg">−7.77%</td><td class="neg">−0.49%</td><td class="neg">−3.01%</td><td class="pos">+0.91%</td><td>W1250 最好：含 2021 高点 → 门槛极高 → 几乎不卖 → 少亏（<b>但这等于停摆</b>）</td></tr>
+<tr><td>ASML</td><td class="neg">−12.08%</td><td class="neg">−11.39%</td><td class="neg">−7.75%</td><td class="neg">−9.98%</td><td>W120 最优（−4.22%）：半年窗捕捉到 2024 调整后的低波动段</td></tr>
+<tr><td>MU</td><td class="neg">−30.01%</td><td class="neg">−51.47%</td><td class="neg">−54.78%</td><td class="neg">−38.84%</td><td>所有窗口都亏：存储周期上行段，卖备兑必然让出涨幅。<b>问题不在窗口</b></td></tr>
+<tr><td>TLT</td><td class="pos">+0.96%</td><td class="pos">+0.96%</td><td>—</td><td>—</td><td>债券 ETF 波动低 → 从不打穿 → 白收权利金（窗口无差异）</td></tr>
+</table>
+<p>蓝军要点：<b>长窗的代价与短窗的代价不对称，且都不能靠「选个中间值」消掉。</b>长窗把 2020/2022 的极端 regime 摊进 μ/σ，门槛要么高到停摆（00700 W1250）、要么低到卖早了（EWY W500）；短窗紧跟 regime，但把卖出时点推到上涨初期（5.1 的 30% 打穿率）。<b>这个「两难」不是窗口能解的</b>——它需要「按 regime 自适应」的机制，也就是一个条件化的估计器，而这恰好是主线 B 的 L1 应该做的事（本期 L1 的表现见 §08）。</p>
+
+<h2>06 样本外窗口比较（含对照组）</h2>
+
+<h3>6.1 主指标：锁箱年化合计（同资金同时间口径）</h3>
+<div class="card">
+<svg viewBox="0 0 680 210" width="100%" height="210" role="img" aria-label="七个窗口的锁箱年化合计对比">
+  <g font-family="-apple-system,PingFang SC,sans-serif" font-size="11" fill="#98a2b3">
+    <line x1="60" y1="20" x2="60" y2="170" stroke="#232936"/>
+    <line x1="60" y1="95" x2="660" y2="95" stroke="#3a4256" stroke-dasharray="3 3"/>
+    <text x="8" y="99" fill="#6b7688">0</text>
+    <text x="8" y="32" fill="#6b7688">−5</text>
+    <text x="6" y="170" fill="#6b7688">−22pp</text>
+  </g>
+  <g>
+    <!-- bars: value mapped 0 -> y=95, -22 -> y=168 ; scale 3.32px per pp -->
+    <rect x="80"  y="95" width="52" height="52"  fill="#2ebd85" opacity=".85"/><text x="86"  y="188" font-size="11" fill="#98a2b3">W20</text><text x="80" y="158" font-size="10.5" fill="#e8ebf2">−16.1</text>
+    <rect x="160" y="95" width="52" height="42"  fill="#2ebd85" opacity=".85"/><text x="166" y="188" font-size="11" fill="#98a2b3">W60</text><text x="160" y="148" font-size="10.5" fill="#e8ebf2">−12.9</text>
+    <rect x="240" y="95" width="52" height="30"  fill="#2ebd85" opacity=".85"/><text x="246" y="188" font-size="11" fill="#98a2b3">W120</text><text x="240" y="136" font-size="10.5" fill="#e8ebf2">−9.2</text>
+    <rect x="320" y="95" width="52" height="44"  fill="#f5b544" opacity=".85"/><text x="326" y="188" font-size="11" fill="#f5b544">W250</text><text x="318" y="150" font-size="10.5" fill="#e8ebf2">−13.5</text>
+    <rect x="400" y="95" width="52" height="56"  fill="#2ebd85" opacity=".85"/><text x="406" y="188" font-size="11" fill="#98a2b3">W500</text><text x="400" y="162" font-size="10.5" fill="#e8ebf2">−17.1</text>
+    <rect x="480" y="95" width="52" height="68"  fill="#2ebd85" opacity=".85"/><text x="486" y="188" font-size="11" fill="#98a2b3">W750</text><text x="480" y="174" font-size="10.5" fill="#e8ebf2">−20.7</text>
+    <rect x="560" y="95" width="52" height="53"  fill="#2ebd85" opacity=".85"/><text x="566" y="188" font-size="11" fill="#98a2b3">W1250</text><text x="560" y="159" font-size="10.5" fill="#e8ebf2">−16.3</text>
+  </g>
+  <text x="80" y="12" font-size="11" fill="#6b7688">锁箱 Δ 之和 ÷ 标的·年（pp），全部为负 → 全部买备兑卖 Call 在本轮是负贡献</text>
+</svg>
+<p class="note">七个窗口的锁箱年化全部为负，差异范围 −9.2 ~ −20.7pp。W120 最好、W750 最差，跨度 11.5pp。但 6.2 显示这个跨度<b>在 bootstrap 里不显著</b>。</p>
+</div>
+
+<h3>6.2 差值的统计不确定性（非配对集群 bootstrap，3000 次，按标的簇重抽）</h3>
+<table>
+<tr><th>对比</th><th>笔均差</th><th>95% CI</th><th>结论</th></tr>
+<tr><td>W20 vs W250</td><td class="pos">+3.03pp</td><td>[−2.31, +11.42]</td><td>含 0，<b>不能切换</b></td></tr>
+<tr><td>W60 vs W250</td><td class="pos">+1.64pp</td><td>[−2.72, +6.62]</td><td>含 0</td></tr>
+<tr><td>W120 vs W250</td><td class="pos">+2.30pp</td><td>[−0.29, +6.33]</td><td>含 0（下界最接近，仍跨）</td></tr>
+<tr><td>W500 vs W250</td><td class="neg">−0.74pp</td><td>[−4.45, +2.07]</td><td>含 0，<b>上期「边缘为正」关闭</b></td></tr>
+<tr><td>W750 vs W250</td><td class="neg">−1.28pp</td><td>[−4.51, +2.11]</td><td>含 0</td></tr>
+<tr><td>W1250 vs W250</td><td class="pos">+1.19pp</td><td>[−2.23, +6.11]</td><td>含 0</td></tr>
+</table>
+<p>六个对比<b>全部跨 0</b>。这是连续第 3 期出现「无一显著优于 250」。按任务书 4.4 与 7.7：<b>无稳健样本外优势时，正确结论是保留现窗，而不是给每只股票一个不同期限</b>。</p>
+
+<h3>6.3 对照组：只改行权价距离 K（W 固定 250）</h3>
+<table>
+<tr><th>标的</th><th>2×ATR（生产现值）</th><th>3×ATR</th><th>4×ATR</th><th>打穿率 2→4</th></tr>
+<tr><td>MU</td><td class="neg">−51.47%</td><td class="neg">−47.59%</td><td class="neg">−43.70%</td><td>80% → 80%</td></tr>
+<tr><td>EWY</td><td class="neg">−12.91%</td><td class="neg">−10.63%</td><td class="neg">−8.35%</td><td>80% → 80%</td></tr>
+<tr><td>ASML</td><td class="neg">−11.39%</td><td class="neg">−9.55%</td><td class="neg">−7.71%</td><td>67% → 67%</td></tr>
+<tr><td>OXY</td><td class="neg">−2.62%</td><td class="neg">−0.85%</td><td class="pos">+0.92%</td><td>50% → 50%</td></tr>
+<tr><td>QQQ</td><td class="neg">−0.02%</td><td class="pos">+0.32%</td><td class="pos">+0.61%</td><td>50% → 25%</td></tr>
+<tr><td>00700</td><td class="neg">−0.49%</td><td class="pos">+0.45%</td><td class="pos">+0.91%</td><td>50% → 0%</td></tr>
+<tr><td>NVDA</td><td class="neg">−0.98%</td><td class="neg">−0.40%</td><td class="pos">+0.19%</td><td>25% → 25%</td></tr>
+<tr><td>01088</td><td class="neg">−0.93%</td><td class="neg">−0.50%</td><td class="neg">−0.06%</td><td>33% → 33%</td></tr>
+<tr><td>BRK.B / PDD / TLT / 09988</td><td class="pos">+0.97%</td><td class="pos">+0.97%</td><td class="pos">+0.97%</td><td>0% → 0%（从不打穿）</td></tr>
+<tr><td><b>池化（锁箱 n=37）</b></td><td class="neg"><b>−9.82%</b></td><td class="neg"><b>−8.51%</b></td><td class="neg"><b>−7.25%</b></td><td><b>43% → 40%</b></td></tr>
+<tr><td><b>池化（训练 n=166）</b></td><td class="neg">−7.93%</td><td class="neg">−6.77%</td><td class="neg">−5.67%</td><td>—</td></tr>
+</table>
+<div class="card ok">
+<p style="margin:0"><b>这是本期最有价值的发现，而且它是干净的：</b>① 锁箱 +2.57pp（−9.82 → −7.25），<b>训练期同向 +2.26pp</b>（−7.93 → −5.67）——训练与锁箱方向一致、量级一致，这是窗口研究连续 4 期都没能做到的事；② 机制可解释：K 抬高的部分<b>不减少触发次数</b>（触发只看 μ+2σ，笔数恒为 37），只减少「被打穿时让出的上行」，所以是<u>纯参数改进、无频率副作用</u>；③ 改善来自尾部（MU/EWY/ASML 的打穿损失变浅），不是来自「少做交易」。<br><b>但本期不改生产参数</b>（任务书 7.3）：K 的改进需要与权利金定价问题（P1，固定 1% 时值 vs BS 公允值差 20 倍）一起评估，否则「K 抬高 → 权利金变小 → 真实市场可能卖不出价」的代价没被计入。</p>
+</div>
+
+<h3>6.4 稳健性：牛/熊/震荡分段（全样本口径，训练+锁箱）</h3>
+<table>
+<tr><th>窗口</th><th>bear（回撤 &lt;−12%）</th><th>bull（回撤 &gt;−3%）</th><th>range（中间）</th></tr>
+<tr><td>W20</td><td>n=136，笔均 <span class="neg">−6.10%</span>，打穿 65%</td><td>n=153，笔均 <span class="neg">−7.28%</span>，打穿 57%</td><td>n=94，笔均 <span class="neg">−6.50%</span>，打穿 62%</td></tr>
+<tr><td>W250</td><td>n=4，笔均 <span class="neg">−8.95%</span>，打穿 50%</td><td>n=167，笔均 <span class="neg">−6.88%</span>，打穿 57%</td><td>n=32，笔均 <span class="neg">−15.47%</span>，打穿 44%</td></tr>
+</table>
+<small>⚠️ 本表是<b>全样本</b>分段（W20 合计 383 笔、W250 合计 203 笔），不是锁箱；锁箱笔数太少（37 笔）不足以分段。</small>
+<p><b>range 段是 W250 的重灾区</b>（−15.47%，第 3 次复现「震荡区最差」）。机制：震荡区标的反复穿越 μ+2σ，每次卖出都恰好卡在区间上沿附近 → 打穿后让出上行但随后的回落又让「本可以不卖」。这是 W250 的一个真实弱点，<b>但它同样不是「换窗口能解」的</b>：W20 在 range 段也是 −6.50%，只是靠更早入场摊薄了。bear 段 W250 只有 4 笔，不可判。</p>
+
+<h2>07 每标的窗口建议表（主线 A 核心交付）</h2>
+
+<p><b>结论：0 项切换。</b>下表 15 只标的全部「保留现窗」，理由分三类：① 锁箱无一窗口显著优于 250（6.2）；② 锁箱笔数 &lt;5 的标的本就不足以定窗；③ 唯一方向一致的改进来自 K 距离（6.3），不属于窗口议题。</p>
+
+<table>
+<tr><th>标的</th><th>行业 / 周期依据</th><th>参数</th><th>当前 W</th><th>建议 W</th><th>H</th><th>当前锁箱 E[R]</th><th>建议窗锁箱 E[R]</th><th>差及不确定性</th><th>独立信号</th><th>CVaR5%</th><th>结论</th><th>置信度</th></tr>
+<tr><td>BRK.B</td><td>保险/多元控股，周期极长</td><td>μ/σ</td><td>250</td><td>250</td><td>60</td><td class="pos">+0.97%</td><td class="pos">+0.97%</td><td>—</td><td>2</td><td class="pos">+0.97%</td><td>保留</td><td>低（n=2，从不打穿）</td></tr>
+<tr><td>TLT</td><td>美债 ETF，利率周期</td><td>μ/σ</td><td>250</td><td>250</td><td>60</td><td class="pos">+0.96%</td><td class="pos">+0.96%</td><td>七窗全为 +0.65~+0.96%（无差异）</td><td>3</td><td class="pos">+0.96%</td><td>保留</td><td>中（低波动 → 窗口无关）</td></tr>
+<tr><td>PDD</td><td>中概电商，政策周期</td><td>μ/σ</td><td>250</td><td>250</td><td>60</td><td class="pos">+0.97%</td><td class="pos">+0.96%（W20/W120）</td><td>−0.01pp，不可判</td><td>1</td><td class="pos">+0.97%</td><td>保留</td><td>极低（n=1）</td></tr>
+<tr><td>09988（阿里）</td><td>中概互联网，监管周期</td><td>μ/σ</td><td>250</td><td>250</td><td>60</td><td class="pos">+0.83%</td><td class="pos">+0.84%（W500）</td><td>+0.01pp</td><td>1</td><td class="pos">+0.83%</td><td>保留</td><td>极低（n=1）</td></tr>
+<tr><td>QQQ</td><td>纳指 ETF，无周期</td><td>μ/σ</td><td>250</td><td>250</td><td>60</td><td class="neg">−0.02%</td><td class="neg">−0.92%（W60，训练最优）</td><td>训练最优窗在锁箱更差 −0.90pp</td><td>4</td><td class="neg">−2.84%</td><td>保留</td><td>中</td></tr>
+<tr><td>00700（腾讯）</td><td>港股互联网，监管+AI 周期</td><td>μ/σ</td><td>250</td><td>250</td><td>60</td><td class="neg">−0.49%</td><td class="neg">−3.01%（W750，训练最优）</td><td>训练最优窗更差 −2.52pp</td><td>4</td><td class="neg">−3.29%</td><td>保留</td><td>中（n=4）</td></tr>
+<tr><td>NVDA</td><td>AI 算力，强上行周期</td><td>μ/σ</td><td>250</td><td>250</td><td>60</td><td class="neg">−0.98%</td><td class="neg">−0.94%（W500，训练最优）</td><td>+0.04pp</td><td>4</td><td class="neg">−6.83%</td><td>保留</td><td>中</td></tr>
+<tr><td>01088（神华）</td><td>煤炭，产能周期</td><td>μ/σ</td><td>250</td><td>250</td><td>60</td><td class="neg">−0.93%</td><td class="pos">+0.42%（W120，训练最优）</td><td>+1.35pp，n=3 不可判</td><td>3</td><td class="neg">−4.25%</td><td>保留（登记观察）</td><td>低</td></tr>
+<tr><td>01810（小米）</td><td>消费电子/汽车</td><td>μ/σ</td><td>250</td><td>250</td><td>60</td><td>—（锁箱 0 笔）</td><td>—</td><td>不可判</td><td>0</td><td>—</td><td>保留</td><td>无（数据不足）</td></tr>
+<tr><td>03750（宁德）</td><td>动力电池，产能周期</td><td>μ/σ</td><td>250</td><td>250</td><td>60</td><td>—（仅 390 根）</td><td>—</td><td>不可判</td><td>0</td><td>—</td><td>保留</td><td>无（数据不足）</td></tr>
+<tr><td>09992（泡泡玛特）</td><td>潮玩消费</td><td>μ/σ</td><td>250</td><td>250</td><td>60</td><td>—（锁箱 0 笔）</td><td class="pos">+0.87%（W60，n=1）</td><td>不可判</td><td>0</td><td>—</td><td>保留</td><td>无</td></tr>
+<tr><td>ASML</td><td>半导体设备，资本开支周期</td><td>μ/σ</td><td>250</td><td>250</td><td>60</td><td class="neg">−11.39%</td><td class="neg">−12.08%（W20，训练最优）</td><td>训练最优窗更差 −0.69pp；W120 −4.22% 但训练期非最优</td><td>3</td><td class="neg">−20.73%</td><td>保留</td><td>中</td></tr>
+<tr><td>MU</td><td>存储，强周期</td><td>μ/σ</td><td>250</td><td>250</td><td>60</td><td class="neg">−51.47%</td><td class="neg">−51.47%（训练最优即 250）</td><td>0；七窗全 −30~−55%</td><td>5</td><td class="neg">−129.96%</td><td>保留（窗口无解）</td><td>中（唯一「训练最优=现值」的标的）</td></tr>
+<tr><td>EWY</td><td>韩国 ETF，半导体+汇率</td><td>μ/σ</td><td>250</td><td>250</td><td>60</td><td class="neg">−12.91%</td><td class="neg">−8.99%（W60，训练最优）</td><td>+3.92pp，n=5，CI 未测</td><td>5</td><td class="neg">−30.68%</td><td>保留（登记观察）</td><td>低-中</td></tr>
+<tr><td>OXY</td><td>油气，油价周期</td><td>μ/σ</td><td>250</td><td>250</td><td>60</td><td class="neg">−2.62%</td><td>—（训练最优 W750 锁箱 0 笔）</td><td>不可判</td><td>2</td><td class="neg">−6.20%</td><td>保留</td><td>低</td></tr>
+</table>
+<small>「当前锁箱 E[R]」= W250 锁箱每笔 overlay Δ 均值；「建议窗」列填的是训练期最优 W 在锁箱的表现（用于展示「训练最优≠锁箱最优」），不是推荐值。独立信号数 = 锁箱内按 ≥H 间隔去重后的数量。</small>
+
+<h3>7.1 三个落地方案的比较</h3>
+<table>
+<tr><th>方案</th><th>本期证据</th><th>换取什么</th><th>牺牲什么</th><th>判定</th></tr>
+<tr><td><b>A</b> 全系统统一窗口（保 250）</td><td>7 窗无一显著优于 250；W250 年化 −13.45pp 居中；中位数 +0.83% 为七窗最高</td><td>零维护成本、零过拟合、可解释</td><td>放弃个股差异；range 段 −15.47% 的弱点不能缓解</td><td><b>维持</b>（本期结论）</td></tr>
+<tr><td><b>B</b> 行业共享窗口</td><td>5 组中 4 组可测：美股宽基 W60 <span class="pos">+1.98pp</span>、半导体 W60 <span class="pos">+3.87pp</span>、中概 W20 <span class="neg">−3.10pp</span>、港股 W1250 <span class="pos">+0.91pp</span>；<b>能源组 n=0</b></td><td>比逐股定窗少一半参数（5 组 5 个 W）</td><td>分组把样本切碎（能源 0 笔、中概 8 笔）；4 组中 1 组方向相反 → 组内不一致</td><td><b>不采纳</b>：样本量不支持</td></tr>
+<tr><td><b>C</b> 个股窗口 + 行业收缩</td><td>逐股最优窗 6 个取值、跨度 37.5×；池化 −7.70%(n=48) 但年化更差；第 5 次「训练最优锁箱为负」</td><td>理论最优（如果真有差异）</td><td>15 个参数、每格 3.2 笔 → 多重比较必然过拟合；维护成本 16.7 次参数修补/月已在高位</td><td><b>否决</b>（红线 4.4 命中）</td></tr>
+</table>
+
+<h3>7.2 最小可验证方案（本期不执行，登记待批）</h3>
+<div class="card">
+<p style="margin-top:0"><b>不换窗口，改一个参数：</b>把 <code>SellCallStrikePremiumPct</code> 之外的 <b>行权价距离倍数</b>从 2×ATR 提到 3×ATR（不是 4×），理由是 3×ATR 在训练期与锁箱都改善（−7.93→−6.77 / −9.82→−8.51），且保留一部分权利金收入；4×ATR 虽更好但需先解决 P1 定价口径。</p>
+<ul>
+<li><b>改动位置</b>：<code>pkg/arbitrage/params.go</code> 的 <code>SellCallStrikeATRMult</code>（若为硬编码则在 <code>service/tiered_sell_*.go</code> 的 K 计算处），<b>只影响 root 账号</b>。</li>
+<li><b>影子运行</b>：4 周（≥16 个交易日）+ 至少 10 笔分层卖出信号，记录「K 倍数 → 实际权利金 / BS 公允值」比值。</li>
+<li><b>复盘指标</b>：锁箱 Δ 笔均、打穿率、权利金/公允值比、CVaR5%。</li>
+<li><b>回退条件</b>：权利金/公允值比中位数 &lt;0.8（说明 K 抬高后真实市场卖不出价），或 4 周内 Δ 笔均劣于 2×ATR 基线。</li>
+</ul>
+<p class="note">为什么不是「换窗口」：窗口的 CI 全含 0；K 的改善训练/锁箱同向。按 Occam，先动有机制解释的那一个。</p>
+</div>
+
+<h2>08 主线 B：引入机器学习的必要性</h2>
+
+<h3>8.1 规则已做到哪一步（L0 基线，唯一基准）</h3>
+<table>
+<tr><th>指标</th><th>L0 = 现行规则 + W250</th><th>说明</th></tr>
+<tr><td>锁箱 E[R_net]（每笔 overlay Δ）</td><td class="neg">−9.82%</td><td>n=37，中位 +0.83%</td></tr>
+<tr><td>锁箱年化合计</td><td class="neg">−13.45pp/标的年</td><td>Δ 之和 ÷ 标的·年</td></tr>
+<tr><td>CVaR5%（每笔）</td><td class="neg">−30.7%（最差标的 EWY）</td><td>MU −129.96% 为全样本最差单笔</td></tr>
+<tr><td>信号频率</td><td>37 笔 / 锁箱 ≈ 2.5 年 → <b>≈15 笔/年</b>（15 标的合计）</td><td>交易类口径，与 E1 的 110/年（含全部策略）不同</td></tr>
+<tr><td>资金利用率</td><td>低：15 只中 15 只现价低于门槛 → <b>自然触发为空集</b></td><td>这不是 L0 的参数问题，是锚点问题</td></tr>
+<tr><td>打穿率</td><td>43%</td><td>Δ&lt;0 的笔；未打穿笔几乎恒 +0.91~0.97%</td></tr>
+</table>
+
+<h3>8.2 规则还差什么（可测失败模式）</h3>
+<table>
+<tr><th>失败模式</th><th>本期量化</th><th>金额影响</th><th>能用 ML 修吗</th></tr>
+<tr><td>跨标的参数发散</td><td>逐股最优窗 6 个取值、跨度 37.5×，逐期漂移</td><td>无法定向（锁箱均为负）</td><td>理论可以（条件化 W），但样本每格 3.2 笔 → 不可训</td></tr>
+<tr><td>同日冲突动作</td><td><b>0 次/月</b>（第 8 期连续为 0）</td><td>0</td><td>不需要——S2 的判据不存在</td></tr>
+<tr><td>多维交互无法表达</td><td>范围（全样本）：range 段 −15.47%(n=32) vs bull −6.88%(n=167)，同一门槛差 <b>8.6pp</b></td><td>range 段占全样本 W250 净亏的约 2/3，属最大单一亏损来源</td><td>可以（regime 条件化），但这是<b>特征工程</b>问题，L1 就够，不需要 L2</td></tr>
+<tr><td>例外表膨胀</td><td>6 条（5 期权简称 + 1 别名白名单），参数维度 36</td><td>0（与收益无关）</td><td>不相关——E2 差 24/9</td></tr>
+<tr><td>锚点错误（P0）</td><td>15/15 停摆；快照 asof 停在 2026-11-24（18 天未刷新）</td><td><b>全部潜在收益（≈0 笔自动触发）</b></td><td><b>不能</b>——是数据管道 + 锚定义问题，优先级高于任何模型</td></tr>
+</table>
+<p><b>关键判断：本期唯一「金额影响巨大」的失败模式是锚点停摆，而它恰好是 ML 修不了的。</b>把资源投到这里的回报，远高于投到模型上。</p>
+
+<h3>8.3 复杂度阶梯：本期 L0→L1 逐级验证（不跳级）</h3>
+
+<h4>L1 模型设定（在看锁箱前固定，事后未改）</h4>
+<ul>
+<li><b>任务</b>：预测「本笔是否被打穿」（<code>capped = max(S_T−K,0) &gt; 0</code>），二分类。</li>
+<li><b>特征（6 个，全部 ≤t 可得）</b>：<code>S/μ−1</code>（现价相对窗口均值）、<code>σ/S</code>、<code>ATR14/S</code>、<code>K/S−1</code>（行权价距离）、<code>mom20</code>、<code>mom60</code>。</li>
+<li><b>模型</b>：L2 正则 logistic（λ=1.0，全批量梯度下降 400 轮），训练窗内标准化（<b>不用全样本 fit</b>）。</li>
+<li><b>基线</b>：L0 = 现行规则 + <b>主线 A 已选出的窗口（W250）</b>——按任务书 6.2 红线，不拿「现行规则 + 有问题的窗口」当基线。</li>
+<li><b>数据集</b>：训练 166 笔 / 锁箱 37 笔，同一日线、同一 H=60、同一成本。</li>
+<li><b>阈值</b>：预先固定 <b>0.5</b>（不做事后挑）。</li>
+</ul>
+
+<h4>结果</h4>
+<table>
+<tr><th>指标</th><th>训练（166 笔）</th><th>锁箱（37 笔）</th><th>判读</th></tr>
+<tr><td>基准打穿率</td><td>46%</td><td>46%</td><td>训练/锁箱分布一致，无分布漂移</td></tr>
+<tr><td>AUC</td><td>0.678</td><td><b>0.632</b></td><td><b>首次「训练不算太高、锁箱不掉到 0.5 附近」</b>（上期 0.597/0.753 是反向的：锁箱高于训练 = 偶然）</td></tr>
+<tr><td>阈值 0.5 增量（笔均）</td><td>—</td><td class="neg">−0.40pp</td><td>保留 29/37 笔</td></tr>
+<tr><td>集群 bootstrap CI</td><td>—</td><td>[−3.99, +2.46]</td><td><b>含 0</b></td></tr>
+<tr><td>阈值 0.45 增量</td><td>—</td><td class="pos">+5.99pp</td><td>保留 19/37 笔 —— <b>事后挑阈值，不可采信</b></td></tr>
+<tr><td>阈值 0.55 增量</td><td>—</td><td class="pos">+0.04pp</td><td>保留 32/37 笔</td></tr>
+</table>
+
+<div class="card warn">
+<h4 style="margin-top:0">为什么 0.45 的 +5.99pp 不能用（这是本期最该防的陷阱）</h4>
+<p>阈值 0.45/0.50/0.55 的增量分别是 <b>+5.99 / −0.40 / +0.04pp</b>——一个 0.05 的阈值移动就让结论从「大改进」变成「无改进」。原因是被跳过的笔里，<b>好坏混在一起</b>：</p>
+<p>阈值 0.5 跳过 29 笔（模型认为「不会打穿」，于是不做），其中包含 MU 的 −34.8% / −70.9% / −130.0% 三笔<span class="mut">（合计 −235.7pp，占跳过笔 −296.5pp 的 <b>79.5%</b>）</span>，也包含 BRK.B +1.0%、TLT +1.0%×3、PDD +1.0% 这些<b>白收权利金的好笔</b>。两者几乎完全抵消 → 净 −0.40pp。</p>
+<p style="margin-bottom:0"><b>MU 单标的占 79.5%，直接命中反向条件 0.5 第 3 条「增量集中在一两笔交易或单一 regime」。</b>换句话说：L1 本期看起来「能做对」，其实只是「识别出了 MU 这一只票在存储上行周期里不该卖备兑」——一个用眼睛看 K 线就能得出的结论，不值得上模型。</p>
+</div>
+
+<h4>被战术性忽略的两个口径</h4>
+<ol>
+<li><b>年化口径</b>：L0 −13.45pp → L1(thr0.5) −10.97pp（笔数 37→29）。阈值 0.4 时年化能到 −1.40pp，但<b>只剩 14/37 笔</b>（资金利用率 −62%）。年化口径本身对「不做交易」不惩罚（不做的 Δ = 0，不亏也不赚），所以必须同时看笔数——否则「什么都别卖」会成为最优策略，而这显然不是 ML 的价值。</li>
+<li><b>「识别出别卖」不是 ML 的功劳</b>：L0 的门槛 μ+2σ 本身就在做「什么时候该卖」，AUC 0.632 只是把这个门槛的判断力量化出来。<b>除非 L1 能以 ≥0.65 的 AUC 稳定地在「卖」的样本内再分层（比如同一批会被触发的信号里，区分出哪 30% 会打穿），否则它只是在复述门槛。</b></li>
+</ol>
+
+<h4>L2 / L3：不进入</h4>
+<ul>
+<li><b>L2（GBDT）</b>：上期已测（训练 AUC 0.870 / 锁箱 0.507 = 过拟合）。本期不重跑，理由不是「上次不好」，而是 <b>L1 的锁箱增量 CI 已含 0 → 按 6.2 阶梯规则「L1 相对 L0 增量 &gt; 0 且 CI 不含 0」未满足，不得进入 L2</b>。</li>
+<li><b>L3（时序深度）</b>：需独立样本 ≥5000。当前锁箱 37 笔、训练 166 笔，差 30 倍 → 按 6.2 明确不进入。</li>
+</ul>
+
+<h3>8.4 Occam 检验与本期复杂度预算</h3>
+<table>
+<tr><th>级</th><th>形态</th><th>参数个数</th><th>锁箱增量</th><th>性价比 = 增量 ÷ (参数+复杂度分)</th><th>判定</th></tr>
+<tr><td>L0</td><td>现行规则 + W250</td><td>7（W/σ 倍数/K/ATR/H/成本/锚）</td><td>基线 −9.82%</td><td>0 / (7+0) = 0</td><td>基线，最强</td></tr>
+<tr><td>L0′</td><td>L0 + K=4×ATR</td><td>7（只改 K 的取值，不加参数）</td><td class="pos">+2.57pp</td><td>+2.57 / 7 = <b>+0.37pp/参数</b></td><td><b>最优性价比</b></td></tr>
+<tr><td>L1</td><td>logistic 6 特征 + 阈值</td><td>13（6 权重 + 截距 + 阈值 + 6 特征管道）</td><td class="neg">−0.40pp</td><td>−0.40 / (13+1) = <b>−0.029</b></td><td>负性价比</td></tr>
+<tr><td>L2</td><td>GBDT ≤20 特征</td><td>≈40</td><td>未测（不满足前提）</td><td>—</td><td>不进入</td></tr>
+<tr><td>L3</td><td>LSTM/TCN</td><td>&gt;1000</td><td>未测（样本差 30 倍）</td><td>—</td><td>不进入</td></tr>
+</table>
+<div class="card">
+<p style="margin-top:0"><b>本期复杂度预算 = L0。</b>依据：① E6 差 339 天（自有库 161 天），特征管道不存在；② 锁箱独立样本 37 笔 &lt; 100（反向条件 0.5 第 1 条：样本 &lt;100 → 结论只能是「数据不足」）；③ L1 增量 CI 含 0。</p>
+<p style="margin-bottom:0"><b>Occam 刻度校准（任务书 6.3 要求首期用真实数据校准，前几期都记「未校准」，本期给数）：</b>「每多 10 个参数要求锁箱增量再多 0.5pp」这个刻度在本项目<b>太松</b>。因为 L0→L0′ 只改一个取值就拿到 +2.57pp，而 L1 加了 6 个参数净增量 −0.40pp。<b>在 37 笔的样本量下，一个参数的机会成本约等于 0.37pp，不是 0.05pp。</b>建议把刻度改为「每多 1 个参数要求 +0.35pp」，直到独立样本 ≥100 再放宽。</p>
+</div>
+
+<h3>8.5 红蓝对抗（主线 B，各 4 条，全部落到本期数据）</h3>
+
+<h4>红军（守简派）</h4>
+<table>
+<tr><th>#</th><th>论点</th><th>本期数据</th></tr>
+<tr><td>R1</td><td>样本量根本不够，任何 ML 结论都是「数据不足」</td><td>锁箱 37 笔 &lt; 100；训练 166 笔 &lt; 1000；E1 差 190 信号/年。反向条件 0.5 第 1 条命中</td></tr>
+<tr><td>R2</td><td>增量落在噪声里，甚至符号不对</td><td>L1 固定阈值 0.5 增量 <b>−0.40pp</b>，CI[−3.99,+2.46] 含 0；L0′（改一个参数）增量 +2.57pp 且训练/锁箱同向</td></tr>
+<tr><td>R3</td><td>复杂化带来不可解释与运维风险，而规则侧还有更大的免费改进</td><td>K 距离 2→4×ATR：+2.57pp，0 个新参数、0 个新依赖、机制一句话说清；锚点 P0 未修，自动触发仍是空集</td></tr>
+<tr><td>R4</td><td>资源投在「窗口标定 + 数据质量 + 门槛缺席」回报更高</td><td><code>normal_stats</code> asof 停在 11-24（<b>18 天未刷新</b>）；<code>config_snapshot</code> 0 行；锚点表刚有 1 行 active。<b>数据管道比模型落后至少一个数量级</b></td></tr>
+</table>
+
+<h4>蓝军（升级派）</h4>
+<table>
+<tr><th>#</th><th>论点</th><th>本期数据</th></tr>
+<tr><td>B1</td><td>规则已到天花板：窗口这条腿连续 6 期锁箱为 0/负，7 个窗口全负、6 个对比全含 0</td><td>本期 6.2 表 + E4 第一条件第 6 期</td></tr>
+<tr><td>B2</td><td>逐股最优参数已发散到「少数几组参数覆盖不了」</td><td>6 个取值、跨度 37.5×、逐期漂移；行业共享方案把能源切到 n=0 → <b>规则侧的参数化已经不成立</b></td></tr>
+<tr><td>B3</td><td>规则表达不了多维交互：同一门槛在 range 与 bull 段差 8.6pp</td><td>W250：range −15.47%(n=32) vs bull −6.88%(n=167)；W20 同样差 0.78pp 但打穿率 62% vs 57%</td></tr>
+<tr><td>B4</td><td>继续堆规则的隐性成本已量化：参数修补 16.7 次/月，维护负担线性上升而收益为 0</td><td>近 3 月 574 次提交（191.3/月），核心参数 16.7/月；同期锁箱增量连续 6 期为 0/负</td></tr>
+</table>
+
+<div class="card warn">
+<p style="margin:0"><b>本期裁决：红军 4:0 胜。</b>不是蓝军的论点错——B1/B2/B3/B4 全部成立（规则侧确实到天花板、参数确实发散、交互确实表达不了、维护成本确实在涨）。<b>但蓝军赢不了最后一步：</b>「规则不行」不等于「ML 行」。本期 L1 用 6 个正当特征、正确训练/锁箱切分、固定阈值，仍拿不到正增量（CI 含 0、79.5% 集中在 MU）。<b>结论是「两边都不行，但规则更便宜」</b>，而不是「该上 ML 了」。这正是反向条件 0.5 第 1 条要拦的情形。</p>
+</div>
+
+<h3>8.6 上期判据 J1~J3 的当前进度（到期 2027-01-30）</h3>
+<table>
+<tr><th>判据</th><th>门槛</th><th>本期实际</th><th>进度</th><th>状态</th></tr>
+<tr><td>J1</td><td>锁箱独立笔 ≥100</td><td>37 笔（≈15 笔/年）</td><td>37%</td><td class="neg">未达，按现速需 ≈4 年才到 100</td></tr>
+<tr><td>J2</td><td>增量 &gt;0 且 CI 下界 &gt;0</td><td>−0.40pp，CI[−3.99,+2.46]</td><td>—</td><td class="neg">未达（符号为负）</td></tr>
+<tr><td>J3</td><td>最大单笔贡献 &lt;40%</td><td>MU 单标的占跳过笔亏损的 <b>79.5%</b></td><td>—</td><td class="neg">未达</td></tr>
+</table>
+<p><b>三条一条未达，且 J1 在现有信号频率下不可能在 2027-01-30 前达到</b>（15 笔/年 × 1.1 年 ≈ 17 笔）。这意味着：<b>到期时若判据不变，结论必然是「当前数据条件下 ML 无价值，转 P0 锚点 + 行权价距离」。</b>这一点提前写明，避免到期时临时改判据。</p>
+
+<h3>8.7 风控不可让渡清单（本期无触碰）</h3>
+<ul>
+<li>H3 备兑约束 <code>committed ≤ CurrentShares</code>：本期未改代码，<code>sell_guard.go</code> 仍是唯一闸门。</li>
+<li>A 股禁止自动下单：<code>SH./SZ.</code> 拦截 + 调度器兜底，未变。</li>
+<li>层距 0.98 / 1.0× / 1.0× / 2.0× ATR14：未变。<b>本报告建议的 K 距离改动属于分层卖出的行权价距离，不是低买层距</b>，两者不要混。</li>
+<li>无止损：既定设定，本期任何模型/建议都未引入隐式止损或时间退出。</li>
+<li>成本模型：跨 W、跨 K 全程一致，未对任何方案放宽。</li>
+<li>单笔仓位上限 H11：未变。</li>
+<li>fail-safe：本期未引入任何在线模型；K 距离若上线，仍是纯规则参数，OpenD 断线时行为不变。</li>
+</ul>
+
+<h2>09 收敛与变更包</h2>
+
+<h3>9.1 阶段结论</h3>
+<div class="card">
+<p style="margin-top:0"><b>Stage = S1（规则参数化期）｜ 三态 = WATCH（第 3 期）｜ 复杂度预算 = L0</b></p>
+<p>升级触发：E4 第一条件第 6 期成立、第二条件第 2 次不成立。E1/E2/E3/E5/E6 全部未命中。</p>
+<p style="margin-bottom:0"><b>变更包（WATCH 也必须给，因为 E4 第一条件已连续 6 期）：</b></p>
+</div>
+
+<table>
+<tr><th>触发编号</th><th>建议复杂度</th><th>影子运行方案</th><th>验收门槛（可判定）</th><th>回退条件</th><th>责任人</th><th>时间窗</th></tr>
+<tr><td>E4（第二条件未过，不升级 ML）</td><td><b>L0</b></td><td>① 先修 P0 锚点：<code>normal_stats</code> 恢复每日刷新 + 锚改「近 20 日中枢/现价分位」；② 同时影子跑 K=3×ATR（只推 root，不下单）</td><td>① <code>normal_stats</code> 最新 asof 距今 ≤2 交易日，覆盖 7/7 标的；② 4 周内自然触发 ≥10 笔（证明停摆解除）；③ K=3×ATR 的锁箱 Δ 笔均 ≥ 2×ATR 基线，且权利金/公允值比中位数 ≥0.8</td><td>① 4 周内自然触发仍 &lt;3 笔 → 停摆未解，锚点方案重做；② 权利金/公允值比 &lt;0.8 → K 回 2×ATR</td><td>开发（我）</td><td>2026-12-13 ~ 2027-01-10（4 周）</td></tr>
+<tr><td>E1（差 190 信号/年）</td><td>L0</td><td>不专门立项。信号频率随「停摆解除」自然上升（分层卖出恢复触发即可增加约 15 笔/年）</td><td>交易类独立信号 ≥200/年（E1 的 2/3）</td><td>—</td><td>—</td><td>观察，2027-02 复评</td></tr>
+<tr><td>E6（差 339 天）</td><td>L0</td><td>把 Futu 日线入库扩到 500+ 交易日（当前自有库 161 天），建立最小 FeatureStore（只存 S/μ/σ/ATR/mom 五列，日频）</td><td>自有库 ≥500 交易日、无前视、可复现重放</td><td>—</td><td>开发（我）</td><td>2027-Q1</td></tr>
+</table>
+
+<h3>9.2 本期「不改什么」（同等重要）</h3>
+<ul>
+<li><b>不换窗口</b>：7 窗全负、6 个对比 CI 全含 0、逐股定窗第 5 次证伪、行业共享把样本切碎。</li>
+<li><b>不上 L1/L2</b>：增量 CI 含 0 + 79.5% 集中 MU + 样本 37 &lt; 100。</li>
+<li><b>不动风控</b>：H3、A 股拦截、层距、无止损、成本模型、H11 全部保持。</li>
+<li><b>不追 W500</b>：观察项按预设判据关闭。</li>
+</ul>
+
+<h3>9.3 下期（2026-12-19）必答</h3>
+<ol>
+<li>P0 锚点修复后，<code>normal_stats</code> 的 asof 是否恢复每日刷新？自然触发是否 &gt;0 笔？（这是「停摆解除」的唯一硬指标）</li>
+<li>分层卖出台账清空重建后，新台账是否稳定写入？<code>source</code> 字段是否出现 <code>admin_manual</code> 之外的值？</li>
+<li>K=3×ATR 影子运行第 1 周：真实权利金报价 vs 1% 时值假设的比值是多少？（P1 定价口径的第一个实测数）</li>
+<li>E4 streak 将累到 7 —— 若 L1 仍无正增量，是否应该把「E4 第一条件」降级为「已确认无效」并停止累加？（本期建议：<b>停止累加</b>，改为「已确认的规则天花板」，避免 streak 无限增长失去信息量）</li>
+</ol>
+
+<h2>10 附录：方法与台账明细</h2>
+
+<h3>10.1 overlay 口径与结构公式</h3>
+<p><code>Δ = [prem − max(S_T − K, 0)] / S_0 − cost</code>，其中 <code>prem = max(S_0 − K, 0) + S_0 × 1%</code>（1% 为固定时值权利金假设，P1 已登记口径问题）。<b>Δ 不含持股涨跌</b>——卖 Call 是备兑 overlay，股价上涨 = 按 K 交货、少赚 K 以上涨幅，本金不亏。</p>
+<p><code>K = round(S_0 × (1 + 2%) + k × ATR14, 2/3)</code>，k=2 为生产现值（本报告 §6.3 做 k∈{2,3,4} 对照）。</p>
+<p>成本：美股 <code>0.0065/S + 3% × prem/S</code>；港股 <code>max(0.0003, 3/(S×100)) + 15/(S×100) + 3% × prem/S</code>。</p>
+
+<h3>10.2 两套均值口径（本期都报，避免混淆）</h3>
+<table>
+<tr><th>口径</th><th>定义</th><th>W250 锁箱</th><th>用途</th></tr>
+<tr><td>池化笔均</td><td>所有标的的笔合并后取算术平均</td><td class="neg">−9.82%</td><td>主口径（每笔等权）</td></tr>
+<tr><td>逐股等权</td><td>先算每标的笔均，再对标的取平均</td><td class="neg">−6.42%</td><td>辅助（防止单标的笔数主导）</td></tr>
+<tr><td>年化合计</td><td>Δ 之和 ÷ 标的·年</td><td class="neg">−13.45pp</td><td><b>防「少做交易抬高笔均」的必要指标</b></td></tr>
+</table>
+<p>三者差异说明：MU（5 笔，−51.47%）笔数多、单笔极大，把池化均值拉低；逐股等权给它 1/12 权重，故更高。<b>任何单一均值都不能单独作为结论依据</b>，这就是本期同时报三者的原因。</p>
+
+<h3>10.3 台账明细（本期变化）</h3>
+<table>
+<tr><th>项</th><th>本期</th><th>上期</th><th>说明</th></tr>
+<tr><td><code>liq_arb_trade</code> 总行数</td><td><b>32</b></td><td>28</td><td>本周新增 1 行：<code>id=47</code> CAT.HK（03750）L2 买现货 280.20 × 100 股，2026-12-09 09:30，<code>source=bark_notify</code>（只通知）</td></tr>
+<tr><td><code>tiered_sell_trade</code> 总行数</td><td><b>1</b></td><td>15</td><td><b>表被清空重建</b>：<code>id=16</code> PDD SELL_CALL 97.0 / 行权价 97 / 2027-01-08，<code>source=admin_manual</code></td></tr>
+<tr><td><code>tiered_sell_tier1_anchor</code></td><td><b>3</b></td><td>0</td><td>2 行 released（77.80/82.50）+ 1 行 active（97/97，PDD 270108）</td></tr>
+<tr><td><code>tiered_sell_symbol_normal_stats</code></td><td>42 行 / 7 标的</td><td>42 / 7</td><td><b>最新 asof 仍 2026-11-24，18 天未刷新</b>；6 只标的（含 00700/01810/03750/09992/09988/01088）从未有行</td></tr>
+<tr><td><code>tiered_sell_config_snapshot</code></td><td><b>0 行</b></td><td>0</td><td>分层卖出配置从未落库 —— 谈「参数异质性」前必须记住这一点</td></tr>
+<tr><td><code>liq_arb_config_snapshot</code></td><td>7 行</td><td>7</td><td>低买配置有快照（total_capital 250,000；09992 risk 31%、drop 142.5）</td></tr>
+<tr><td><code>real_order=1</code></td><td><b>16 条</b></td><td>11</td><td>本周 +5，<b>仍全部不是低买/分层卖出</b>（grid_trade / price_alert 类）→ 监督学习标签依旧几乎不存在</td></tr>
+</table>
+
+<h3>10.4 数据事件对结论的影响（必须显式声明）</h3>
+<ul>
+<li><b>分层卖出台账归零</b>：本期之后，「S1 台账户数/成交价/权利金」的跨期统计<b>断裂</b>。任何拿「15 行 → 1 行」做「策略活跃度下降」的解读都是错的，那是人工清理。<b>后续 4 期的 S1 台账分析只能基于 12-12 之后的新增行</b>。</li>
+<li><b>锚点表落库但只有 1 只票 active</b>：P0 已开工，但样本不足以判断「换锚是否解决停摆」。本期停摆结论仍按 μ+2σ 门槛口径给。</li>
+<li><b>E4 streak 的口径连续性</b>：本期 streak=6 为人工传入（上期 5 + 1）。由于第一条件已经 6 期、第二条件 2 次不成立，<b>继续机械累加会失去信息量</b>（见 9.3 第 4 条）。</li>
+</ul>
+
+<h3>10.5 复现方式</h3>
+<pre style="background:#1b2130;border:1px solid var(--line);border-radius:8px;padding:14px;overflow-x:auto;font-size:12.5px;color:#c9d4e8"><code># 1) 阶段记分卡（只读，内置非 SELECT 断言）
+/Users/rainlu/.workbuddy/binaries/python/envs/default/bin/python \
+  /Users/rainlu/Documents/work/local-tools/rb_stage_scorecard.py \
+  --baseline /tmp/rb_stage_20261205.json --streak 6 \
+  --json /tmp/rb_stage_20261212.json --md /tmp/rb_stage_20261212.md
+
+# 2) 台账取数（只读 trading_read）
+python redblue_weekly_fetch.py --days 7 --out /tmp/rb_20261212.json
+
+# 3) 日线（Futu OpenD，15 标的，QFQ/HFQ）
+python /tmp/rb_fetch_1212.py --out /tmp/rb_bars_20261212.json
+
+# 4) 窗口研究（overlay 口径 + 结构检验 + 打穿分解）
+python /tmp/rb_study_1212.py
+
+# 5) 补充：非配对集群 bootstrap + K 敏感性 + 停摆 + L1
+python /tmp/rb_study2_1212.py   # 6) 主研究
+python /tmp/rb_study3_1212.py   # 7) L1 严谨版 + 方案 B
+python /tmp/rb_study4_1212.py   # 8) K 训练期同向 + 每标的指标</code></pre>
+
+<h3>10.6 本期未解决 / 需外部核验</h3>
+<ul>
+<li><b>03750（宁德时代 H）锁箱 0 笔</b>：仅 390 根日线，W250 需 250+H=310 根，锁箱仅 2026-08-24 之后 → 无法定窗。需等数据积累或退回行业共享。</li>
+<li><b>01810 / 09992 锁箱 0 笔</b>：门槛从未在锁箱内被满足 → 「保留」不是因为更好，而是「无证据」。</li>
+<li><b>01088 用 HFQ</b>：价格非真实，只能用比值；其 Δ 与其他标的<b>金额不可比</b>，池化时已按比值纳入，但读者不要横向比较金额。</li>
+<li><b>1% 时值权利金假设</b>：P1 已登记，本期所有 Δ 都建立在这个假设上；K 距离的改进幅度会随定价口径变化（K 越高 → 权利金越小 → 改进幅度可能缩水）。这是 6.3 结论的最大不确定性。</li>
+<li><b>台账「12-12 手工补录」是否与实际持仓一致</b>：<code>tiered_sell_trade</code> 与 anchor 都写 <code>executed_price=97</code>，但富途实盘成交价需外部核验（本报告只读库，不查券商）。</li>
+</ul>
+
+<div class="hr"></div>
+<p class="small">本报告由「低买/分层卖出 红蓝对抗周报」定时任务生成（第 8 期）。全部数据库访问只读（<code>trading_read</code>），未修改任何策略配置、未下单、未改生产参数。窗口与 K 距离的结论均为研究结论，落地需按 §7.2 / §9.1 的影子运行方案另行批准。</p>
+
+</div>
+</body>
+</html>
